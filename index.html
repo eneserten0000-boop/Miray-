@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08152f">
+<title>Senin İçin... ❤️</title>
+<style>
+:root{--navy:#08152f;--blue:#142b52;--paper:#fffaf0;--ink:#27334a;--gold:#d9bd83}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
+body{min-height:100vh;display:grid;place-items:center;overflow:hidden;color:#fff;
+background:radial-gradient(ellipse at 50% 35%,#1c3766 0%,#102448 42%,#071229 100%)}
+.stars,.stars:before,.stars:after{position:absolute;inset:0;content:"";pointer-events:none;
+background-image:radial-gradient(2px 2px at 12% 22%,#ffffff88 50%,transparent 60%),radial-gradient(1px 1px at 78% 17%,#ffffff88 50%,transparent 60%),radial-gradient(2px 2px at 85% 72%,#ffffff66 50%,transparent 60%),radial-gradient(1px 1px at 24% 82%,#ffffff77 50%,transparent 60%),radial-gradient(1px 1px at 53% 11%,#ffffff77 50%,transparent 60%)}
+.stars:before{transform:translate(22px,35px);opacity:.55}.stars:after{transform:translate(-30px,-25px);opacity:.4}
+main{position:relative;width:min(92vw,520px);min-height:560px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px}
+.intro{text-align:center;margin-bottom:34px;transition:opacity .5s,transform .5s}
+h1{font-size:clamp(27px,6vw,39px);font-weight:normal;letter-spacing:1px;margin:0 0 10px}
+.subtitle{font-family:Arial,sans-serif;font-size:13px;letter-spacing:2px;color:#c6d4ec;text-transform:uppercase}
+.envelope-wrap{position:relative;width:min(78vw,340px);height:225px;perspective:1000px;cursor:pointer;filter:drop-shadow(0 22px 24px #0007);transition:transform .4s}
+.envelope-wrap:hover{transform:translateY(-5px)}
+.envelope{position:absolute;inset:30px 0 0;background:#d7c39e;border-radius:5px;overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#e8d8b9,#bda77f);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);z-index:3}
+.flap{position:absolute;inset:0;background:#f0dfbd;clip-path:polygon(0 0,100% 0,50% 64%);transform-origin:top;transition:transform .85s ease;z-index:5;filter:drop-shadow(0 3px 2px #8c7958)}
+.seal{position:absolute;z-index:6;left:50%;top:48%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e5c98d,#b99352);color:#5a3e22;font-size:21px;box-shadow:0 3px 9px #6e553766;transition:opacity .3s}
+.envelope-label{position:absolute;z-index:4;bottom:15px;left:0;right:0;text-align:center;color:#8fd8ff;font:28px Arial,sans-serif;letter-spacing:0;text-shadow:0 1px 5px #527b9b66}
+.letter{position:absolute;z-index:2;left:5%;width:90%;height:190px;bottom:12px;background:var(--paper);border-radius:3px;padding:24px 20px;color:var(--ink);text-align:center;transition:transform 1s .35s,height 1s .35s,bottom 1s .35s;box-shadow:0 3px 12px #0002;overflow:hidden}
+.letter .mini-heart{color:#b45d69;font-size:19px;margin-bottom:8px}
+.letter h2{font-size:22px;font-weight:normal;margin:0 0 10px}
+.letter p{font:13px/1.6 Arial,sans-serif;margin:0;color:#4d5666}
+.open .flap{transform:rotateX(180deg);z-index:1}
+.open .seal{opacity:0}
+.open .letter{height:390px;bottom:75px;transform:translateY(-35px);z-index:7}
+.open .envelope-label{opacity:0}
+.hint{font:12px Arial,sans-serif;letter-spacing:1px;color:#c6d4ec;margin-top:28px;transition:opacity .3s}
+.open .hint{opacity:0}
+.full-letter{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#061127dd;opacity:0;pointer-events:none;transition:opacity .7s;z-index:10}
+.full-letter.show{opacity:1;pointer-events:auto}
+.paper{width:min(92vw,480px);max-height:85vh;overflow:auto;background:var(--paper);color:var(--ink);padding:clamp(25px,6vw,42px);border-radius:4px;box-shadow:0 20px 70px #0008;position:relative;transform:translateY(25px);transition:transform .7s}
+.show .paper{transform:translateY(0)}
+.paper:before{content:"";position:absolute;inset:10px;border:1px solid #d8c9aa;pointer-events:none}
+.paper .top{font-size:23px;color:#a75a68;text-align:center;margin:0 0 18px}
+.paper h2{text-align:center;font-size:27px;font-weight:normal;margin:0 0 22px}
+.paper p{font:15px/1.85 Arial,sans-serif;color:#394356;margin:0 0 15px}
+.signature{text-align:right;font:italic 17px Georgia,serif;color:#9a6d4c;margin-top:25px}
+.close{display:block;margin:22px auto 0;border:1px solid #bba77f;background:transparent;color:#554a39;padding:10px 20px;border-radius:30px;font:12px Arial,sans-serif;letter-spacing:1px;cursor:pointer}
+.float-heart{position:fixed;bottom:-30px;color:#e7c5d0;opacity:0;animation:rise 6s linear infinite;pointer-events:none}
+@keyframes rise{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:.55}85%{opacity:.35}100%{transform:translateY(-110vh) translateX(35px) scale(1.2);opacity:0}}
+@media(max-height:650px){main{transform:scale(.88)}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="intro" id="intro">
+    <h1>Enes ve Miray</h1>
+    <div class="subtitle">Sana küçük bir mektubum var</div>
+  </div>
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Zarfı aç">
+    <div class="letter">
+      <div class="mini-heart">♥</div>
+      <h2>İyi ki doğdun</h2>
+      <p>Senin için birkaç kelimem var...</p>
+    </div>
+    <div class="envelope">
+      <div class="flap"></div>
+      <div class="seal">♥</div>
+      <div class="envelope-label">♥</div>
+    </div>
+  </div>
+  <div class="hint" id="hint">MEKTUBU AÇMAK İÇİN DOKUN</div>
+</main>
+
+<div class="full-letter" id="fullLetter">
+  <article class="paper">
+    <div class="top">♥</div>
+    <h2>İyi ki doğdun, Miray.</h2>
+    <p>Belki bazı şeyleri beceremedik, belki birbirimizi anlamakta zorlandık ama ben hâlâ senden vazgeçmiş değilim.</p>
+    <p>Sensiz bir şeyler hep eksik kalıyor. Ben seninle sadece bu yaşını değil, daha nice yaşlarını beraber geçirmek istiyorum.</p>
+    <p>Umarım bu sefer yarım kalmayız. ❤️</p>
+    <div class="signature">— Enes</div>
+    <button class="close" id="close">MEKTUBU KAPAT</button>
+  </article>
+</div>
+<script>
+const envelope=document.getElementById('envelope');
+const fullLetter=document.getElementById('fullLetter');
+let opened=false;
+function openEnvelope(){
+  if(opened)return;
+  opened=true;
+  envelope.classList.add('open');
+  document.getElementById('intro').style.opacity='0';
+  document.getElementById('intro').style.transform='translateY(-12px)';
+  document.getElementById('hint').textContent='♥';
+  setTimeout(()=>fullLetter.classList.add('show'),1150);
+}
+envelope.addEventListener('click',openEnvelope);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnvelope()}});
+document.getElementById('close').addEventListener('click',()=>fullLetter.classList.remove('show'));
+fullLetter.addEventListener('click',e=>{if(e.target===fullLetter)fullLetter.classList.remove('show')});
+for(let i=0;i<9;i++){
+  const heart=document.createElement('div');heart.className='float-heart';heart.textContent='♥';
+  heart.style.left=(8+i*11)+'%';heart.style.animationDelay=(i*.8)+'s';heart.style.fontSize=(10+(i%3)*5)+'px';
+  document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
