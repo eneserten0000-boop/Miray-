@@ -3,208 +3,231 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta property="og:title" content="Enes ve Miray ❤️">
-<meta property="og:description" content="Senin için hazırlanmış küçük bir doğum günü sürprizi. ❤️">
-<meta name="description" content="Senin için hazırlanmış küçük bir doğum günü sürprizi.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Enes ve Miray ❤️</title>
+<meta name="description" content="Senin için hazırlanmış özel bir doğum günü sürprizi.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Enes ve Miray ❤️">
+<meta property="og:description" content="Senin için hazırlanmış özel bir doğum günü sürprizi.">
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;min-height:100vh;overflow:hidden;
  display:flex;align-items:center;justify-content:center;
- background:radial-gradient(ellipse at 50% 40%,#172b59,#09132d 65%,#050b1b);
+ background:radial-gradient(circle at center,#1b3268,#09152f 65%,#040a19);
  font-family:Georgia,serif;color:white;
 }
 .stars{
  position:fixed;inset:0;pointer-events:none;
  background-image:
- radial-gradient(2px 2px at 20% 30%,#ffffffaa 50%,transparent),
- radial-gradient(2px 2px at 70% 20%,#ffffff99 50%,transparent),
- radial-gradient(1px 1px at 40% 80%,#ffffffaa 50%,transparent),
- radial-gradient(2px 2px at 85% 70%,#ffffff99 50%,transparent);
- background-size:180px 180px;
- animation:twinkle 4s ease-in-out infinite alternate;
+ radial-gradient(2px 2px at 15% 25%,#fff 50%,transparent),
+ radial-gradient(2px 2px at 75% 15%,#fff 50%,transparent),
+ radial-gradient(1px 1px at 45% 75%,#fff 50%,transparent),
+ radial-gradient(2px 2px at 85% 65%,#fff 50%,transparent);
+ background-size:190px 190px;
+ animation:twinkle 3s infinite alternate;
 }
-@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+@keyframes twinkle{to{opacity:.35}}
 
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .heart{
- position:fixed;bottom:-40px;pointer-events:none;
- color:#ff547b;opacity:0;
+ position:absolute;bottom:-40px;
  animation:rise linear forwards;
- text-shadow:0 0 12px #ff416c;
+ color:#ff668e;
+ text-shadow:0 0 12px #ff4777;
 }
 @keyframes rise{
- 0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}
- 15%{opacity:.85}
- 85%{opacity:.8}
- 100%{transform:translateY(-110vh) rotate(35deg) scale(1.3);opacity:0}
+ to{transform:translateY(-110vh) rotate(50deg);opacity:0}
 }
+
 .scene{position:relative;z-index:2;text-align:center}
-.hint{
- color:#d9e3ff;font-size:14px;letter-spacing:2px;
- margin-top:38px;opacity:.85;
- animation:glow 2s infinite alternate;
-}
-@keyframes glow{to{opacity:1;text-shadow:0 0 12px #fff}}
 .envelope-wrap{
- width:280px;height:190px;position:relative;
- cursor:pointer;margin:auto;
+ width:280px;height:185px;
+ position:relative;margin:auto;cursor:pointer;
  animation:float 3s ease-in-out infinite;
- perspective:800px;
 }
 @keyframes float{50%{transform:translateY(-12px)}}
+
 .envelope{
  position:absolute;inset:0;
- background:#f1d9c2;border-radius:5px;
- box-shadow:0 18px 50px #0008,0 0 35px #ff779944;
-}
-.envelope:before,.envelope:after{
- content:"";position:absolute;bottom:0;width:0;height:0;
- border-style:solid;z-index:2;
+ background:#f3d9c2;border-radius:5px;
+ box-shadow:0 20px 55px #0009,0 0 35px #ff759955;
 }
 .envelope:before{
- left:0;border-width:95px 140px 0;
- border-color:#e9c8ae transparent transparent;
+ content:"";position:absolute;bottom:0;left:0;
+ border-left:140px solid transparent;
+ border-right:140px solid transparent;
+ border-bottom:100px solid #e8c5aa;z-index:2;
 }
 .envelope:after{
- right:0;border-width:0 140px 95px;
- border-color:transparent #f8e4d1 transparent transparent;
+ content:"";position:absolute;bottom:0;left:0;
+ border-left:140px solid transparent;
+ border-right:140px solid transparent;
+ border-top:95px solid transparent;
+ border-bottom:95px solid #f8e6d5;z-index:1;
 }
 .flap{
  position:absolute;top:0;left:0;width:0;height:0;
  border-left:140px solid transparent;
  border-right:140px solid transparent;
- border-top:105px solid #f8e8d8;
- transform-origin:top;z-index:4;
+ border-top:105px solid #f9e9dc;
+ transform-origin:top;
  transition:transform .9s ease;
+ z-index:4;
 }
 .seal{
  position:absolute;z-index:5;left:50%;top:48%;
  transform:translate(-50%,-50%);
- width:49px;height:49px;border-radius:50%;
- background:radial-gradient(circle at 35% 30%,#ff8b9e,#c51d48 70%);
+ width:50px;height:50px;border-radius:50%;
  display:grid;place-items:center;
- color:white;font-size:26px;
- box-shadow:0 0 18px #ff547b,0 0 35px #ff547b77;
- animation:pulse 1.4s infinite;
+ color:white;font-size:27px;
+ background:radial-gradient(circle at 35% 30%,#ff9aaa,#c51e4b);
+ box-shadow:0 0 20px #ff4777;
+ animation:pulse 1.3s infinite;
 }
-@keyframes pulse{
- 50%{box-shadow:0 0 28px #ff547b,0 0 55px #ff547b99}
-}
-.envelope-label{
- position:absolute;bottom:18px;left:0;right:0;
- text-align:center;color:#b77a83;font-size:15px;z-index:1;
-}
+@keyframes pulse{50%{box-shadow:0 0 35px #ff4777,0 0 55px #ff477766}}
 .envelope-wrap.open{animation:none}
-.envelope-wrap.open .flap{transform:rotateX(180deg);z-index:1}
-.envelope-wrap.open .seal{opacity:0;transition:.3s}
-.envelope-wrap.open{transform:translateY(12px)}
+.envelope-wrap.open .flap{transform:rotateX(180deg)}
+.envelope-wrap.open .seal{opacity:0}
+
+.hint{
+ margin-top:38px;font-size:14px;
+ letter-spacing:2px;color:#dce5ff;
+ animation:hint 2s infinite alternate;
+}
+@keyframes hint{to{opacity:.55}}
 
 .letter{
- display:none;position:fixed;z-index:10;
- left:50%;top:50%;transform:translate(-50%,-45%) scale(.8);
- width:min(88vw,420px);max-height:85vh;overflow:auto;
- padding:34px 27px 30px;
- border-radius:25px;
- background:linear-gradient(145deg,#fff8ed,#f5e4d3);
- color:#563c42;
- box-shadow:0 25px 90px #0009,0 0 35px #ff8ca455;
- opacity:0;
- transition:all .8s cubic-bezier(.2,.8,.2,1);
+ position:fixed;z-index:10;
+ width:min(88vw,410px);
+ max-height:82vh;overflow-y:auto;
+ left:50%;top:50%;
+ transform:translate(-50%,-46%) scale(.92);
+ opacity:0;visibility:hidden;
+ padding:32px 25px;
+ border-radius:24px;
+ background:linear-gradient(145deg,#fffaf1,#f2dfce);
+ color:#60434a;
+ box-shadow:0 25px 80px #0009,0 0 35px #ff8ba455;
+ transition:opacity .65s ease,transform .65s ease,visibility .65s;
 }
 .letter.show{
- display:block;opacity:1;
+ opacity:1;visibility:visible;
  transform:translate(-50%,-50%) scale(1);
 }
 .letter h1{
- font-size:27px;text-align:center;color:#a52b4d;
- margin:4px 0 23px;
+ color:#a62e50;text-align:center;
+ font-size:26px;margin:8px 0 22px;
 }
 .letter p{
- font-size:17px;line-height:1.85;
- margin:15px 0;text-align:center;
+ font-size:16px;line-height:1.8;
+ text-align:center;margin:16px 0;
+ overflow-wrap:break-word;
 }
-.letter .decoration{
- text-align:center;color:#d83d65;font-size:24px;
- margin-bottom:12px;
-}
+.deco{text-align:center;color:#d33c68;font-size:25px}
 .signature{
- text-align:right;margin-top:25px;
- color:#a52b4d;font-size:19px;font-style:italic;
+ text-align:right;color:#a62e50;
+ font-size:19px;font-style:italic;margin-top:25px;
 }
-.close{
- display:block;margin:25px auto 0;
- border:0;border-radius:20px;padding:10px 23px;
- background:#a52b4d;color:white;font-size:14px;
-}
-@media(max-width:400px){
- .envelope-wrap{transform:scale(.88)}
- .envelope-wrap.open{transform:scale(.88) translateY(12px)}
- .letter{padding:27px 21px}
- .letter p{font-size:16px}
+@media(max-width:380px){
+ .letter{padding:25px 19px}
+ .letter h1{font-size:23px}
+ .letter p{font-size:15px}
+ .envelope-wrap{transform:scale(.9)}
 }
 </style>
 </head>
+
 <body>
 <div class="stars"></div>
+<div id="hearts"></div>
 
 <div class="scene" id="scene">
  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Zarfı aç">
   <div class="envelope">
    <div class="flap"></div>
    <div class="seal">♥</div>
-   <div class="envelope-label">♥</div>
   </div>
  </div>
  <div class="hint">Senin için küçük bir sürpriz...</div>
 </div>
 
 <script>
-const envelope=document.getElementById("envelope");
-let opened=false;
-
-function makeHeart(){
- const h=document.createElement("div");
+const heartBox=document.getElementById("hearts");
+function createHeart(){
+ const h=document.createElement("span");
  h.className="heart";
- const symbols=["♥","♡","❤","💕","💗"];
- h.textContent=symbols[Math.floor(Math.random()*symbols.length)];
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize=(13+Math.random()*23)+"px";
- h.style.animationDuration=(5+Math.random()*6)+"s";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),12000);
+ h.textContent=["♥","♡","❤","💕","💗"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(14+Math.random()*20)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ heartBox.appendChild(h);
+ setTimeout(()=>h.remove(),11000);
 }
-setInterval(makeHeart,350);
+setInterval(createHeart,300);
+
+const decode=s=>new TextDecoder().decode(
+ Uint8Array.from(atob(s),c=>c.charCodeAt(0))
+);
 
 function openLetter(){
- if(opened)return;
- opened=true;
- envelope.classList.add("open");
+ const env=document.getElementById("envelope");
+ if(env.dataset.opened)return;
+ env.dataset.opened="yes";
+ env.classList.add("open");
 
  setTimeout(()=>{
   document.getElementById("scene").style.display="none";
 
-  const letter=document.createElement("div");
+  const letter=document.createElement("main");
   letter.className="letter";
-  letter.innerHTML=`
-   <div class="decoration">♥ ✧ ♥</div>
-   <h1>İyi ki doğdun, Miray.</h1>
-   <p>Belki bazı şeyleri beceremedik, belki birbirimizi anlamakta zorlandık ama ben hâlâ senden vazgeçmiş değilim.</p>
-   <p>Sensiz bir şeyler hep eksik kalıyor. Ben seninle sadece bu yaşını değil, daha nice yaşlarını beraber geçirmek istiyorum.</p>
-   <p>Umarım bu sefer yarım kalmayız. ❤️</p>
-   <div class="signature">— Enes</div>
-   <div class="decoration" style="margin-top:24px">♡ ♥ ♡</div>
-  `;
+
+  const title=decode("xLB5aSBraSBkb8SfZHVuLCBNaXJheS4=");
+  const p1=decode("QmVsa2kgYmF6xLEgxZ9leWxlcmkgYmVjZXJlbWVkaWssIGJlbGtpIGJpcmJpcmltaXppIGFubGFtYWt0YSB6b3JsYW5kxLFrIGFtYSBiZW4gaMOibMOiIHNlbmRlbiB2YXpnZcOnbWnFnyBkZcSfaWxpbS4=");
+  const p2=decode("U2Vuc2l6IGJpciDFn2V5bGVyIGhlcCBla3NpayBrYWzEsXlvci4gQmVuIHNlbmlubGUgc2FkZWNlIGJ1IHlhxZ/EsW7EsSBkZcSfaWwsIGRhaGEgbmljZSB5YcWfbGFyxLFuxLEgYmVyYWJlciBnZcOnaXJtZWsgaXN0aXlvcnVtLg==");
+  const p3=decode("VW1hcsSxbSBidSBzZWZlciB5YXLEsW0ga2FsbWF5xLF6LiDinaTvuI8=");
+  const sign=decode("4oCUIEVuZXM=");
+
+  const deco=document.createElement("div");
+  deco.className="deco";
+  deco.textContent="♥ ✧ ♥";
+
+  const heading=document.createElement("h1");
+  heading.textContent=title;
+  letter.append(deco,heading);
+
+  [p1,p2,p3].forEach(t=>{
+   const p=document.createElement("p");
+   p.textContent=t;
+   letter.appendChild(p);
+  });
+
+  const signature=document.createElement("div");
+  signature.className="signature";
+  signature.textContent=sign;
+  letter.appendChild(signature);
+
+  const bottom=document.createElement("div");
+  bottom.className="deco";
+  bottom.style.marginTop="24px";
+  bottom.textContent="♡ ♥ ♡";
+  letter.appendChild(bottom);
+
   document.body.appendChild(letter);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>letter.classList.add("show")));
-  for(let i=0;i<18;i++)setTimeout(makeHeart,i*100);
- },750);
+  requestAnimationFrame(()=>letter.classList.add("show"));
+
+  for(let i=0;i<25;i++)setTimeout(createHeart,i*100);
+ },850);
 }
+
+const envelope=document.getElementById("envelope");
 envelope.addEventListener("click",openLetter);
 envelope.addEventListener("keydown",e=>{
- if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter()}
+ if(e.key==="Enter"||e.key===" "){
+  e.preventDefault();openLetter();
+ }
 });
 </script>
 </body>
