@@ -7,7 +7,9 @@
 <title>Miray, Özür Dilerim</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -15,25 +17,29 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 24px;
+  padding: 22px;
   font-family: Georgia, serif;
-  color: #f2f0fa;
-  background: linear-gradient(145deg, #080e20, #111d3b, #080e20);
+  background:
+    radial-gradient(ellipse at top, #263d70 0%, transparent 55%),
+    linear-gradient(145deg, #070d1d, #101d3b, #080e20);
+  color: #f3f4fa;
+  overflow-x: hidden;
 }
 
 .card {
   width: 100%;
-  max-width: 520px;
-  padding: 38px 28px;
+  max-width: 540px;
+  padding: 35px 25px;
   text-align: center;
-  background: rgba(19, 31, 61, 0.88);
-  border: 1px solid rgba(190, 199, 235, 0.2);
-  border-radius: 18px;
-  box-shadow: 0 18px 55px rgba(0,0,0,.3);
+  background: rgba(16, 29, 57, .88);
+  border: 1px solid rgba(190, 205, 240, .2);
+  border-radius: 20px;
+  box-shadow: 0 20px 65px rgba(0,0,0,.35);
+  animation: cardIn 1s ease both;
 }
 
 .small {
-  color: #aebcdd;
+  color: #aebfe3;
   letter-spacing: 3px;
   font: 11px Arial, sans-serif;
   text-transform: uppercase;
@@ -42,69 +48,147 @@ body {
 h1 {
   font-size: 30px;
   font-weight: normal;
-  margin: 18px 0;
+  margin: 17px 0;
 }
 
 .line {
   width: 55px;
   height: 1px;
-  background: #899bc5;
+  background: #9bafd9;
   margin: 22px auto;
 }
 
 p {
-  color: #d7dced;
+  color: #d9e0f0;
   font: 15px/1.9 Arial, sans-serif;
 }
 
 button {
   margin-top: 22px;
-  padding: 13px 27px;
-  border: 1px solid #9cadd4;
+  padding: 13px 28px;
+  border: 1px solid #a8b9df;
   border-radius: 30px;
-  background: #24365f;
+  background: #243b69;
   color: white;
   font-size: 14px;
   cursor: pointer;
+  transition: .3s;
 }
 
 button:hover {
-  background: #304675;
+  background: #344f82;
+  transform: translateY(-2px);
 }
 
-#letter {
+.envelope {
+  width: 180px;
+  height: 115px;
+  margin: 35px auto 25px;
+  position: relative;
+  background: #344d7b;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #49638f;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform .8s ease;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #263d67;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 2;
+}
+
+.letter {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 8px;
+  height: 90px;
+  background: #e9edf6;
+  border-radius: 4px;
+  transition: transform 1s ease;
+  z-index: 1;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .letter {
+  transform: translateY(-95px);
+}
+
+#letterText {
   display: none;
   text-align: left;
-  animation: appear .8s ease;
+  margin-top: 115px;
+  opacity: 0;
 }
 
-#letter p {
+#letterText.show {
+  display: block;
+  animation: letterIn 1.2s ease forwards;
+}
+
+#letterText p {
   margin: 17px 0;
 }
 
 .signature {
   text-align: right;
   margin-top: 28px;
-  color: #c5d0ed;
+  color: #c5d3f0;
   font-style: italic;
 }
 
-#music {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  pointer-events: none;
+#intro.hide {
+  display: none;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes letterIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media(max-width: 420px) {
+  .card { padding: 30px 19px; }
+  h1 { font-size: 26px; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="card">
 
   <div class="small">Sana söylemek istediklerim</div>
@@ -113,13 +197,20 @@ button:hover {
 
   <div id="intro">
     <p>
-      Bu sayfayı sana kendimi haklı çıkarmak için değil,
-      içimdekileri düzgünce anlatabilmek için hazırladım.
+      Bazen insan söylememesi gereken şeyleri söylüyor.
+      Ama bu, seni kırdığım gerçeğini değiştirmiyor.
     </p>
-    <button onclick="openLetter()">Mektubu aç</button>
+
+    <div class="envelope" id="envelope">
+      <div class="letter"></div>
+    </div>
+
+    <button id="openButton" onclick="openLetter()">
+      Mektubu aç
+    </button>
   </div>
 
-  <div id="letter">
+  <div id="letterText">
     <p>Miray,</p>
 
     <p>
@@ -156,25 +247,25 @@ button:hover {
     </div>
   </div>
 
-  <div id="music"></div>
 </div>
 
 <script>
 function openLetter() {
-  document.getElementById("intro").style.display = "none";
-  document.getElementById("letter").style.display = "block";
+  const envelope = document.getElementById("envelope");
+  const intro = document.getElementById("intro");
+  const button = document.getElementById("openButton");
+  const letter = document.getElementById("letterText");
 
-  document.getElementById("music").innerHTML = `
-    <iframe
-      width="1"
-      height="1"
-      src="https://www.youtube.com/embed/07iubhjvfzY?autoplay=1&playsinline=1"
-      title="BLOK3 - GİT"
-      allow="autoplay; encrypted-media"
-      referrerpolicy="strict-origin-when-cross-origin">
-    </iframe>
-  `;
+  button.disabled = true;
+  button.style.opacity = "0";
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    intro.classList.add("hide");
+    letter.classList.add("show");
+  }, 1100);
 }
 </script>
+
 </body>
 </html>
