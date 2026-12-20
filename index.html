@@ -4,415 +4,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#05091c">
-
-<!-- GOOGLE SEARCH CONSOLE DOĞRULAMA -->
-<meta name="google-site-verification" content="hYqD6TZ5DCHu1kM1HpfyRoE9zBgtx8W4TIHQooIDyw8" />
-
-<meta property="og:title" content="Senin için küçük bir sürpriz ❤️">
-<meta property="og:description" content="Açınca göreceğin küçük bir sürpriz...">
-
-<title>Enes ve Miray ❤️</title>
+<title>Miray, Özür Dilerim</title>
 
 <style>
-*{box-sizing:border-box}
-html{min-height:100%;background:#030611}
-body{
- margin:0;min-height:100vh;min-height:100svh;
- font-family:Georgia,serif;color:white;overflow-x:hidden;
- background:radial-gradient(ellipse at 50% 40%,#17264b 0%,#0a122d 43%,#030611 100%);
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: Georgia, serif;
+  color: #f2f0fa;
+  background: linear-gradient(145deg, #080e20, #111d3b, #080e20);
 }
-#sky,#particles{position:fixed;inset:0;overflow:hidden;pointer-events:none}
-#sky{z-index:0}
-#particles{z-index:3}
-.glow{
- position:fixed;width:280px;height:280px;border-radius:50%;
- filter:blur(100px);opacity:.18;pointer-events:none
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 38px 28px;
+  text-align: center;
+  background: rgba(19, 31, 61, 0.88);
+  border: 1px solid rgba(190, 199, 235, 0.2);
+  border-radius: 18px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.3);
 }
-.glow.one{top:5%;left:-130px;background:#304b91}
-.glow.two{right:-130px;bottom:0;background:#8b244f}
-.star{
- position:absolute;width:2px;height:2px;border-radius:50%;
- background:#dce8ff;opacity:.55;animation:twinkle 3s infinite ease-in-out
+
+.small {
+  color: #aebcdd;
+  letter-spacing: 3px;
+  font: 11px Arial, sans-serif;
+  text-transform: uppercase;
 }
-@keyframes twinkle{
- 0%,100%{opacity:.15;transform:scale(.7)}
- 50%{opacity:1;transform:scale(1.5)}
+
+h1 {
+  font-size: 30px;
+  font-weight: normal;
+  margin: 18px 0;
 }
-.particle{
- position:absolute;bottom:-30px;opacity:0;
- animation:floatUp linear forwards
+
+.line {
+  width: 55px;
+  height: 1px;
+  background: #899bc5;
+  margin: 22px auto;
 }
-@keyframes floatUp{
- 0%{transform:translateY(0) rotate(0);opacity:0}
- 12%{opacity:.8}
- 100%{transform:translateY(-110vh) rotate(300deg);opacity:0}
+
+p {
+  color: #d7dced;
+  font: 15px/1.9 Arial, sans-serif;
 }
-main{
- position:relative;z-index:2;min-height:100vh;min-height:100svh;
- display:flex;align-items:center;justify-content:center;padding:35px 16px
+
+button {
+  margin-top: 22px;
+  padding: 13px 27px;
+  border: 1px solid #9cadd4;
+  border-radius: 30px;
+  background: #24365f;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
 }
-.scene{
- width:min(100%,440px);display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center
+
+button:hover {
+  background: #304675;
 }
-.intro{
- color:#c5d1ee;font-size:12px;letter-spacing:5px;
- text-transform:uppercase;margin-bottom:34px;transition:opacity .5s
+
+#letter {
+  display: none;
+  text-align: left;
+  animation: appear .8s ease;
 }
-.envelope-area{
- width:min(82vw,330px);height:230px;position:relative;
- perspective:1000px;cursor:pointer;
- filter:drop-shadow(0 24px 35px #0009);
- -webkit-tap-highlight-color:transparent
+
+#letter p {
+  margin: 17px 0;
 }
-.envelope{
- position:absolute;inset:35px 0 0;height:190px;
- background:linear-gradient(145deg,#24365e,#101b3b 65%,#0a122b);
- border:1px solid #64769d66;border-radius:5px;
- box-shadow:inset 0 0 30px #91a9e522
+
+.signature {
+  text-align: right;
+  margin-top: 28px;
+  color: #c5d0ed;
+  font-style: italic;
 }
-.envelope:before{
- content:"";position:absolute;inset:0;
- background:
- linear-gradient(32deg,transparent 49.5%,#52658d 50%,transparent 50.8%),
- linear-gradient(-32deg,transparent 49.5%,#52658d 50%,transparent 50.8%);
- opacity:.65
+
+#music {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
-.flap{
- position:absolute;top:35px;left:0;width:100%;height:120px;
- transform-origin:top;z-index:4;
- clip-path:polygon(0 0,100% 0,50% 100%);
- background:linear-gradient(160deg,#344a78,#18294f);
- border-top:1px solid #8192b6;
- transition:transform 1s cubic-bezier(.2,.7,.2,1)
-}
-.seal{
- position:absolute;z-index:6;top:112px;left:50%;
- transform:translateX(-50%);width:48px;height:48px;
- border-radius:50%;display:grid;place-items:center;
- color:#ffe2e8;font-size:22px;
- background:radial-gradient(circle at 35% 30%,#e66b89,#9c2047 70%);
- box-shadow:0 0 20px #c52e5977,inset 0 2px 5px #fff5;
- transition:opacity .4s,transform .5s
-}
-.envelope-label{
- position:absolute;z-index:5;bottom:15px;left:0;width:100%;
- color:#d7e0f6;font-size:12px;letter-spacing:3px
-}
-.tap{
- margin-top:24px;color:#aebddd;font-size:13px;
- letter-spacing:2px;animation:pulse 2s infinite
-}
-@keyframes pulse{50%{opacity:.45}}
-.envelope-area.open .flap{transform:rotateX(180deg)}
-.envelope-area.open .seal{
- opacity:0;transform:translateX(-50%) scale(.3)
-}
-.envelope-area.open{pointer-events:none}
-.letter-wrap{
- display:none;width:100%;opacity:0;
- transform:translateY(25px) scale(.97)
-}
-.letter-wrap.show{display:block;animation:letterIn 1.2s forwards}
-@keyframes letterIn{
- to{opacity:1;transform:translateY(0) scale(1)}
-}
-.letter{
- position:relative;width:100%;padding:38px 25px 30px;
- border-radius:8px;color:#26314c;
- background:
- radial-gradient(ellipse at 10% 10%,#fff9 0,transparent 45%),
- linear-gradient(135deg,#f8f0df,#e9dfca);
- box-shadow:0 25px 70px #0009,0 0 35px #9bb8ff22;
- border:1px solid #fff8;overflow:hidden
-}
-.letter:before{
- content:"";position:absolute;inset:9px;
- border:1px solid #b5a98f66;pointer-events:none;border-radius:4px
-}
-.corner{position:absolute;color:#b69d77;font-size:20px;opacity:.6}
-.corner.a{top:15px;left:17px}
-.corner.b{bottom:15px;right:17px}
-.letter h1{
- font-size:clamp(25px,7vw,34px);line-height:1.25;
- color:#26385e;margin:8px 0 25px;font-weight:normal;
- position:relative
-}
-.letter p{
- position:relative;font-size:16px;line-height:1.9;
- margin:0 0 17px;opacity:0;transform:translateY(10px)
-}
-.letter p.visible{animation:textIn .8s forwards}
-@keyframes textIn{
- to{opacity:1;transform:translateY(0)}
-}
-.signature{
- position:relative;margin-top:26px;text-align:right;
- color:#35466d;font-size:17px;font-style:italic;opacity:0
-}
-.signature.visible{animation:textIn .8s forwards}
-.divider{
- width:55px;height:1px;background:#b99f78;margin:22px auto
-}
-.secret-area{
- position:relative;margin-top:28px;opacity:0;transition:opacity 1s
-}
-.secret-area.visible{opacity:1}
-.secret-hint{
- font-size:12px;letter-spacing:2px;color:#69728a;margin-bottom:12px
-}
-.secret-heart{
- border:0;background:none;color:#b52b55;font-size:42px;
- cursor:pointer;filter:drop-shadow(0 0 10px #d54d7777);
- animation:heartbeat 1.5s infinite
-}
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
- 15%{transform:scale(1.18)}
- 30%{transform:scale(1)}
- 45%{transform:scale(1.12)}
-}
-.secret-message{
- display:none;margin:15px auto 0;padding:18px 12px;
- color:#26385e;font-size:19px;line-height:1.7
-}
-.secret-message.show{display:block;animation:textIn 1s forwards}
-.big-heart{font-size:42px;display:block;margin-bottom:8px}
-.restart{
- display:none;margin:28px auto 0;padding:11px 22px;
- border:1px solid #9a8b70;border-radius:30px;
- background:transparent;color:#526080;
- font-family:inherit;font-size:13px;cursor:pointer
-}
-.restart.show{display:block;animation:textIn .8s forwards}
-.footer{
- margin-top:22px;color:#8291b3;font-size:10px;letter-spacing:3px
-}
-.burst{
- position:fixed;z-index:20;left:50%;top:50%;
- pointer-events:none;animation:burst 1.5s ease-out forwards
-}
-@keyframes burst{
- 0%{opacity:1;transform:translate(-50%,-50%) scale(.4)}
- 100%{
-  opacity:0;
-  transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.4)
- }
-}
-@media(max-width:380px){
- .letter{padding:32px 19px 27px}
- .letter p{font-size:15px;line-height:1.8}
- .envelope-area{height:215px}
-}
-@media(prefers-reduced-motion:reduce){
- *,*::before,*::after{
-  animation-duration:.01ms!important;
-  transition-duration:.01ms!important
- }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 </style>
 </head>
 
 <body>
-<div class="glow one"></div>
-<div class="glow two"></div>
-<div id="sky"></div>
-<div id="particles"></div>
+<div class="card">
 
-<main>
-<section class="scene">
+  <div class="small">Sana söylemek istediklerim</div>
+  <h1>Miray, özür dilerim.</h1>
+  <div class="line"></div>
 
- <div class="intro" id="intro">
-  SENİN İÇİN KÜÇÜK BİR SÜRPRİZ
- </div>
+  <div id="intro">
+    <p>
+      Bu sayfayı sana kendimi haklı çıkarmak için değil,
+      içimdekileri düzgünce anlatabilmek için hazırladım.
+    </p>
+    <button onclick="openLetter()">Mektubu aç</button>
+  </div>
 
- <div class="envelope-area" id="envelope" role="button"
- tabindex="0" aria-label="Zarfı aç">
-  <div class="envelope"></div>
-  <div class="flap"></div>
-  <div class="seal">♥</div>
-  <div class="envelope-label">SANA ÖZEL</div>
- </div>
+  <div id="letter">
+    <p>Miray,</p>
 
- <div class="tap" id="tap">AÇMAK İÇİN DOKUN</div>
+    <p>
+      Sana söylediğim sözlerin ne kadar kırıcı olduğunu biliyorum.
+      O an sinirli olmam, söylediklerimi asla haklı çıkarmaz.
+      Seni üzdüğüm için gerçekten özür dilerim.
+    </p>
 
- <div class="letter-wrap" id="letterWrap">
-  <article class="letter">
+    <p>
+      Keşke o sözleri hiç söylemeseydim.
+      Çünkü sen benim için değerlisin ve sana kendini
+      değersiz hissettirmek isteyeceğim son şey.
+    </p>
 
-   <span class="corner a">✦</span>
-   <span class="corner b">✦</span>
+    <p>
+      Senden hemen beni affetmeni beklemiyorum.
+      Kırgınlığını anlıyorum. Bana kızmakta da haklısın.
+      Sadece pişmanlığımın gerçek olduğunu bilmeni istiyorum.
+    </p>
 
-   <h1 id="heading"></h1>
-   <p id="p1"></p>
-   <p id="p2"></p>
-   <p id="p3"></p>
+    <p>
+      Bundan sonra bunu yalnızca sözlerimle değil,
+      davranışlarımla da göstermek istiyorum.
+    </p>
 
-   <div class="divider"></div>
-   <div class="signature" id="signature"></div>
+    <p>
+      Umarım bir gün yeniden aramızdaki güzel şeylere
+      aynı içtenlikle bakabiliriz.
+    </p>
 
-   <div class="secret-area" id="secretArea">
-    <div class="secret-hint">BİR DE KÜÇÜK BİR ŞEY VAR...</div>
-
-    <button class="secret-heart" id="secretHeart"
-    aria-label="Gizli mesajı aç">♥</button>
-
-    <div class="secret-message" id="secretMessage">
-     <span class="big-heart">❤️</span>
-     <span id="secretText"></span>
+    <div class="signature">
+      Özür dilerim.<br>
+      Enes
     </div>
-   </div>
+  </div>
 
-   <button class="restart" id="restart">
-    Baştan tekrar izle ↻
-   </button>
-
-  </article>
-
-  <div class="footer">ENES ♥ MİRAY</div>
- </div>
-
-</section>
-</main>
+  <div id="music"></div>
+</div>
 
 <script>
-const $ = id => document.getElementById(id);
+function openLetter() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letter").style.display = "block";
 
-/* TÜRKÇE METİNLER */
-
-const content = {
- heading: "İyi ki doğdun, Miray.",
-
- p1: "Belki bazı şeyleri beceremedik, belki birbirimizi anlamakta zorlandık ama ben hâlâ senden vazgeçmiş değilim.",
-
- p2: "Sensiz bir şeyler hep eksik kalıyor. Ben seninle sadece bu yaşını değil, daha nice yaşlarını beraber geçirmek istiyorum.",
-
- p3: "Umarım bu sefer yarım kalmayız. ❤️",
-
- signature: "— Enes",
-
- secret: "Ben mutluluğu senin gözlerinde aramak istiyorum, Miray. Benimle misin? ❤️"
-};
-
-/* YILDIZLAR */
-
-for(let i=0;i<95;i++){
- const star=document.createElement("i");
- star.className="star";
- star.style.left=Math.random()*100+"%";
- star.style.top=Math.random()*100+"%";
- star.style.animationDelay=Math.random()*4+"s";
- star.style.animationDuration=(2+Math.random()*4)+"s";
- $("sky").appendChild(star);
+  document.getElementById("music").innerHTML = `
+    <iframe
+      width="1"
+      height="1"
+      src="https://www.youtube.com/embed/07iubhjvfzY?autoplay=1&playsinline=1"
+      title="BLOK3 - GİT"
+      allow="autoplay; encrypted-media"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  `;
 }
-
-/* UÇUŞAN KALPLER */
-
-function floatParticle(){
- const particle=document.createElement("span");
- particle.className="particle";
- particle.textContent=["♥","✦","✧","♡"][
-  Math.floor(Math.random()*4)
- ];
- particle.style.left=Math.random()*100+"%";
- particle.style.fontSize=(10+Math.random()*15)+"px";
- particle.style.color=Math.random()>.5?"#d66b91":"#b8c9ed";
- particle.style.animationDuration=(7+Math.random()*7)+"s";
- $("particles").appendChild(particle);
- setTimeout(()=>particle.remove(),15000);
-}
-
-setInterval(floatParticle,650);
-
-/* MEKTUBU AÇ */
-
-let opened=false;
-let secretOpened=false;
-
-function openLetter(){
- if(opened)return;
- opened=true;
-
- $("envelope").classList.add("open");
- $("tap").style.display="none";
- $("intro").style.opacity="0";
-
- setTimeout(()=>{
-  $("envelope").style.display="none";
-
-  $("heading").textContent=content.heading;
-  $("p1").textContent=content.p1;
-  $("p2").textContent=content.p2;
-  $("p3").textContent=content.p3;
-  $("signature").textContent=content.signature;
-  $("secretText").textContent=content.secret;
-
-  $("letterWrap").classList.add("show");
-
-  const lines=[$("p1"),$("p2"),$("p3")];
-
-  lines.forEach((line,index)=>{
-   setTimeout(()=>{
-    line.classList.add("visible");
-   },700+index*1200);
-  });
-
-  setTimeout(()=>{
-   $("signature").classList.add("visible");
-  },4400);
-
-  setTimeout(()=>{
-   $("secretArea").classList.add("visible");
-  },5400);
-
- },1000);
-}
-
-$("envelope").addEventListener("click",openLetter);
-
-$("envelope").addEventListener("keydown",event=>{
- if(event.key==="Enter"||event.key===" "){
-  event.preventDefault();
-  openLetter();
- }
-});
-
-/* KALP PATLAMASI */
-
-function heartBurst(){
- for(let i=0;i<30;i++){
-  const heart=document.createElement("span");
-  heart.className="burst";
-  heart.textContent=Math.random()>.35?"♥":"✦";
-  heart.style.color=Math.random()>.5?"#d94b78":"#f0c6d4";
-  heart.style.setProperty("--x",(Math.random()-.5)*430+"px");
-  heart.style.setProperty("--y",(Math.random()-.5)*430+"px");
-  heart.style.fontSize=(14+Math.random()*23)+"px";
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),1700);
- }
-}
-
-/* GİZLİ MESAJ */
-
-$("secretHeart").addEventListener("click",()=>{
- if(secretOpened)return;
- secretOpened=true;
-
- $("secretMessage").classList.add("show");
- heartBurst();
-
- setTimeout(()=>{
-  $("restart").classList.add("show");
- },900);
-});
-
-/* BAŞTAN İZLE */
-
-$("restart").addEventListener("click",()=>{
- location.reload();
-});
 </script>
-
 </body>
 </html>
